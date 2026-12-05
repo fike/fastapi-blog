@@ -49,7 +49,7 @@ opentelemetry-sdk==1.45.3
 opentelemetry-semantic-conventions==0.66b3
 opentelemetry-util-http==0.66b3
 packaging==26.4
-passlib==1.7.4
+passlib==1.9.6
 pathspec==1.1.1
 platformdirs==4.9.6
 pluggy==1.6.0
@@ -69,7 +69,7 @@ python-discovery==1.9.10
 python-dotenv==1.2.2
 python-jose==3.5.0
 python-multipart==0.0.34
-python-slugify==8.0.4
+python-slugify==9.2.0
 pytokens==0.4.1
 pyyaml==6.0.3
 requests==2.34.2

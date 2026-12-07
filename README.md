@@ -2,6 +2,9 @@
 <a href="https://github.com/fike/fastapi-blog/actions?query=workflow%3ATests" target="_blank">
     <img src="https://github.com/fike/fastapi-blog/workflows/Tests/badge.svg" alt="Test">
 </a>
+<a href="https://github.com/fike/fastapi-blog/actions?query=workflow%3A%22Uirapia+Security+Scan%22" target="_blank">
+    <img src="https://github.com/fike/fastapi-blog/actions/workflows/sast.yml/badge.svg" alt="Uirapia Security Scan">
+</a>
 
 # A FastAPI sample
 
@@ -42,6 +45,20 @@ To run tests will up a PostgreSQL container and expose 5433 port to populate. Th
 
 ```bash
 make test-app
+```
+
+### Security (Uirapia AppSec)
+
+This repository uses **[Uirapia](https://github.com/fike/uirapia)** (`SAST`, `Secrets`, `Reachable SCA`, `IaC`/`MCP`) locally, in pre-commit, in GitHub Actions (`.github/workflows/sast.yml` with SARIF 2.1.0 Code Scanning upload), and via `MCP`/`LSP` for editors and AI agents (`uirapia.toml`, `.uirapia-baseline.json`, `.mcp.json`, `.agents/mcp_config.json`):
+
+```bash
+make sast            # Offline single-pass scan (SAST, Secrets, Reachable SCA, IaC/MCP)
+make sast-diff       # Incremental diff scan against origin/main (--fail-on high)
+make sast-advisories # Sync live OSV.dev advisories into .uirapia-advisories.json
+make sast-sarif      # Export OASIS SARIF 2.1.0 report (uirapia.sarif)
+make sast-rules      # List built-in Uirapia rules and CWE mappings
+uirapia mcp          # Start stdio MCP server for AI agents
+uirapia lsp          # Start stdio LSP server for real-time editor diagnostics
 ```
 
 ### Run and watch on the Jaeger things breaking

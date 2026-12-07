@@ -29,7 +29,7 @@ Specialized agent for containerization, local environment orchestration, CI/CD p
     - Use `make test-app` for running backend tests inside containers.
 - **CI Pipelines**:
     - Workflow files located in `.github/workflows/`.
-    - Includes `codeql-analysis.yml`, `lint.yml`, `sast.yml`, and `tests.yml`.
+    - Includes `codeql-analysis.yml`, `lint.yml`, `sast.yml` (Uirapia AppSec + OSV sync + SARIF upload), `slsa.yml`, and `tests.yml`.
 
 ## 📜 Operational Guidelines
 

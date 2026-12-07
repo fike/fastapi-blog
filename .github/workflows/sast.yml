@@ -1,0 +1,63 @@
+name: Uirapia Security Scan
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  schedule:
+    - cron: '30 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write
+
+env:
+  UIRAPIA_VERSION: v0.1.0
+
+jobs:
+  appsec:
+    name: SAST, Secrets, Reachable SCA & IaC/MCP
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+
+      - name: Install Uirapia
+        run: |
+          cd "${RUNNER_TEMP}"
+          ARCHIVE="uirapia-${UIRAPIA_VERSION}-x86_64-unknown-linux-gnu.tar.gz"
+          BASE_URL="https://github.com/fike/uirapia/releases/download/${UIRAPIA_VERSION}"
+          curl -fsSLO --retry 3 "${BASE_URL}/${ARCHIVE}"
+          curl -fsSLO --retry 3 "${BASE_URL}/SHA256SUMS.txt"
+          sha256sum --check --ignore-missing SHA256SUMS.txt
+          tar -xzf "${ARCHIVE}"
+          sudo install -m 755 "uirapia-${UIRAPIA_VERSION}-x86_64-unknown-linux-gnu/uirapia" /usr/local/bin/uirapia
+          uirapia --version
+
+      - name: Incremental PR diff guard
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: uirapia scan . --diff "origin/${BASE_REF}" --fail-on high
+
+      - name: Sync live OSV advisories for workspace lockfiles
+        run: uirapia advisories sync . --output "${RUNNER_TEMP}/uirapia-advisories.json"
+
+      - name: Run full Uirapia SARIF 2.1.0 scan
+        run: |
+          uirapia scan . \
+            --advisory-db "${RUNNER_TEMP}/uirapia-advisories.json" \
+            --format sarif > "${RUNNER_TEMP}/uirapia.sarif"
+
+      - name: Upload SARIF to GitHub Code Scanning
+        if: always()
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4
+        with:
+          sarif_file: ${{ runner.temp }}/uirapia.sarif
+          category: uirapia

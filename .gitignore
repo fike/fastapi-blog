@@ -196,3 +196,8 @@ yarn-error.log*
 
 # Beads / Dolt files (added by bd init)
 .beads/proxieddb/
+
+# Uirapia local OSV advisory cache & SARIF outputs
+.uirapia-advisories.json
+*.sarif
+*.sarif.tmp

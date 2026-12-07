@@ -68,8 +68,11 @@ make dev-up
 # Run backend tests with coverage
 make test-app
 
-# Run pre-commit hooks (ruff, black)
+# Run pre-commit hooks (ruff, black, uirapia-scan)
 make pre-commit
+
+# Run Uirapia AppSec scan (SAST, Secrets, Reachable SCA, IaC/MCP)
+make sast
 
 # Generate Alembic migration
 make migrate
@@ -80,6 +83,7 @@ make migrate
 - **Backend**: FastAPI + SQLAlchemy 2.0 + Pydantic v2 + PostgreSQL
 - **Frontend**: Next.js v12 + React + Chakra UI
 - **Infrastructure**: Docker Compose, GitHub Actions, OpenTelemetry
+- **Security / AppSec**: Uirapia (`SAST`, `Secrets`, `Reachable SCA`, `IaC`/`MCP`, `SARIF`, `OpenVEX`, `MCP`, `LSP`)
 - **Observability**: Jaeger, Zipkin, Prometheus via OTLP collector
 
 ## Conventions & Patterns

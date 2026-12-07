@@ -37,6 +37,19 @@ jobs:
         run: |
           poetry install --no-interaction --no-ansi --no-root
 
+      - name: Install Uirapia
+        env:
+          UIRAPIA_VERSION: v0.1.0
+        run: |
+          cd "${RUNNER_TEMP}"
+          ARCHIVE="uirapia-${UIRAPIA_VERSION}-x86_64-unknown-linux-gnu.tar.gz"
+          BASE_URL="https://github.com/fike/uirapia/releases/download/${UIRAPIA_VERSION}"
+          curl -fsSLO --retry 3 "${BASE_URL}/${ARCHIVE}"
+          curl -fsSLO --retry 3 "${BASE_URL}/SHA256SUMS.txt"
+          sha256sum --check --ignore-missing SHA256SUMS.txt
+          tar -xzf "${ARCHIVE}"
+          sudo install -m 755 "uirapia-${UIRAPIA_VERSION}-x86_64-unknown-linux-gnu/uirapia" /usr/local/bin/uirapia
+
       - name: Lint
         working-directory: ./backend
         run: poetry run pre-commit run --all-files --show-diff-on-failure

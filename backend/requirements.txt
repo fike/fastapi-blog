@@ -17,7 +17,7 @@ distlib==0.4.4
 ecdsa==0.19.2
 fastapi-pagination==0.16.4
 fastapi==0.165.2
-filelock==3.29.0
+filelock==4.3.0
 googleapis-common-protos==1.75.0
 grpcio==1.86.0
 h11==0.16.0

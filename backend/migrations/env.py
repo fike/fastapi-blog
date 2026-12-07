@@ -80,8 +80,10 @@ def run_migrations_online():
     # https://alembic.sqlalchemy.org/en/latest/cookbook.html#don-t-generate-empty-migrations-with-autogenerate
     #
     def process_revision_directives(context, revision, directives):
-        if config.cmd_opts.autogenerate:
+        assert config.cmd_opts is not None
+        if getattr(config.cmd_opts, "autogenerate", False):
             script = directives[0]
+            assert script.upgrade_ops is not None
             if script.upgrade_ops.is_empty():
                 directives[:] = []
 

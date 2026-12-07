@@ -193,3 +193,6 @@ yarn-error.log*
 *.db
 .beads-credential-key
 .beads/embeddeddolt/
+
+# Beads / Dolt files (added by bd init)
+.beads/proxieddb/

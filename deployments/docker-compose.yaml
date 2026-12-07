@@ -24,7 +24,7 @@ services:
       - db-fapi-blog
     environment:
       - ENVIRONMENT=production
-      - SQLALCHEMY_DATABASE_URI=postgresql://fapi_blog:fapi_pass@db-fapi-blog:5432/fapi_blog
+      - SQLALCHEMY_DATABASE_URI=postgresql+psycopg2://fapi_blog:fapi_pass@db-fapi-blog:5432/fapi_blog
       - OTELE_TRACE=False
     networks:
       - fapi_blog

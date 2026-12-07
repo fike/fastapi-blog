@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: Apache-2.0
+# Uirapia configuration
+
+[scan]
+fail_on = "high"
+max_file_bytes = 4194304
+exclude = ["backend/htmlcov", "htmlcov"]

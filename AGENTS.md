@@ -26,6 +26,7 @@ This file and the `.agents/` directory define the operational framework for AI a
 ### Infrastructure & Observability
 - **Containerization**: Docker & Docker Compose (`deployments/`).
 - **Telemetry**: OpenTelemetry (OTLP), Jaeger, Zipkin, Prometheus.
+- **Security / AppSec**: Uirapia (`uirapia.toml`, `.uirapia-baseline.json`, `.mcp.json`, `.agents/mcp_config.json`, GitHub Code Scanning SARIF).
 - **CI/CD**: GitHub Actions (`.github/workflows/`).
 
 ## Agent Guidelines
@@ -35,6 +36,7 @@ This file and the `.agents/` directory define the operational framework for AI a
 3. **Validation Mandatory**: Every code change must be followed by a verification step (tests, linters, or manual verification script).
 4. **Dependency Management**: Use Docker environments to run `poetry lock` or `yarn install` if local tools are missing.
 5. **Read-Only Subagents**: Subagents analyze and validate but do not write code. The main agent handles all code modifications.
+6. **Verify Before Infer**: Always verify facts, states, and statuses before making conclusions. Never infer or assume - check the actual data first.
 
 ## Skills
 
@@ -43,7 +45,11 @@ This file and the `.agents/` directory define the operational framework for AI a
 - **`telemetry-tester`** — Verifies OTLP exporter connectivity (`test_telemetry.sh`).
 - **`dependencies-sync`** — Synchronizes Poetry and Yarn lockfiles (`sync_deps.sh`).
 - **`api-tester`** — Validates API endpoint responses (`test_api.sh`).
-- **`security-scan`** — Runs security hooks and tests (`scan_security.sh`).
+- **`security-scan`** — Runs Uirapia AppSec scan, pre-commit hooks, and tests (`scan_security.sh`).
+- **`uirapia-scan-guard`** — Incremental pre-commit / pre-PR security gate (`uirapia scan --diff`).
+- **`uirapia-smart-triage`** — Risk-based vulnerability triage with AST reachability, EPSS, KEV, and OpenVEX.
+- **`uirapia-safe-remediate`** — Minimal structural remediation loop verified by Uirapia re-scan.
+- **`uirapia-audit-agentic-config`** — Audits `mcp.json`, `SKILL.md`, `AGENTS.md`, GitHub Actions, and Dockerfiles.
 
 ### `.agents/skills-packages/` (Open Standard)
 - **`clean-code-refactorer`** — Refactoring with SOLID/DRY principles.
@@ -58,11 +64,14 @@ Invoke specialized agents for complex investigations. All subagents have **restr
 - **`devops-infra`** — Docker, Docker Compose, CI/CD pipelines, Makefile automation.
 - **`observability-expert`** — OpenTelemetry, Jaeger, Zipkin, Prometheus.
 - **`fullstack-integrator`** — Cross-cutting changes spanning backend and frontend.
+- **`uirapia-appsec-reviewer`** — Read-only AppSec code/diff/IaC/MCP reviewer powered by Uirapia.
 
 ## Verification Commands
 
 ```bash
-make pre-commit    # Run ruff, black, and pre-commit hooks on backend
+make sast          # Run Uirapia AppSec scan (SAST, Secrets, Reachable SCA, IaC/MCP)
+make sast-diff     # Run incremental Uirapia scan against origin/main
+make pre-commit    # Run ruff, black, uirapia-scan, and pre-commit hooks on backend
 make test-app      # Run pytest with coverage in Docker test environment
 ```
 

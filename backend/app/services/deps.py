@@ -1,8 +1,9 @@
 from collections.abc import Generator
 from typing import Any
 
+import jwt
 from fastapi import Depends, HTTPException, status
-from jose import JWTError, jwt
+from jwt.exceptions import InvalidTokenError
 from sqlalchemy.orm import Session
 
 from app import schemas
@@ -36,7 +37,7 @@ def get_current_user(
         )
         username: str = payload.get("sub")
         token_data = schemas.TokenData(username=username)
-    except JWTError:  # pragma: no cover
+    except InvalidTokenError:  # pragma: no cover
         raise credentials_exception from None
     user = get_user_by_username(db, username=token_data.username)
     if user is None:

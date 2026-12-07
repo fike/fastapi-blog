@@ -16,7 +16,7 @@ psycopg2-binary = "^2.9.13"
 fastapi-pagination = "^0.16.0"
 python-slugify = "^9.0.0"
 passlib = "^1.9.0"
-python-jose = "^3.3.0"
+pyjwt = "^2.15.1"
 python-multipart = "^0.0.34"
 pydantic = ">=2.10.0"
 pydantic-settings = "^2.16.0"
@@ -76,7 +76,7 @@ use_parentheses = true
 line_length = 79
 profile = "black"
 multi_line_output = 3
-known_third_party = ["alembic", "fastapi", "fastapi_pagination", "jose", "opentelemetry", "passlib", "pydantic", "pytest", "requests", "slugify", "sqlalchemy", "starlette"]
+known_third_party = ["alembic", "fastapi", "fastapi_pagination", "jwt", "opentelemetry", "passlib", "pydantic", "pytest", "requests", "slugify", "sqlalchemy", "starlette"]
 
 [tool.ruff]
 line-length = 79

@@ -16,3 +16,11 @@ repos:
       exclude: deployments, tests, frontend
     - id: ruff-format
       exclude: deployments, tests, frontend
+
+- repo: local
+  hooks:
+    - id: uirapia-scan
+      name: Uirapia AppSec Scan (SAST, Secrets, SCA, IaC/MCP)
+      entry: uirapia scan . --fail-on high
+      language: system
+      pass_filenames: false

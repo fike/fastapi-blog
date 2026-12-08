@@ -19,14 +19,18 @@ if [ -d "backend" ]; then
     echo "✅ Backend lockfile synchronized."
 fi
 
-# 2. Frontend (Yarn)
+# 2. Frontend (SolidJS / Bun or npm)
 if [ -d "frontend" ]; then
-    echo "⚛️ Updating frontend (Yarn)..."
-    docker run --rm \
-        -v "$PROJECT_ROOT/frontend":/app \
-        -w /app \
-        node:16-slim \
-        bash -c "yarn install --mode update-lockfile"
+    echo "⚡ Updating frontend dependencies..."
+    if command -v bun >/dev/null 2>&1; then
+        (cd "$PROJECT_ROOT/frontend" && bun install)
+    else
+        docker run --rm \
+            -v "$PROJECT_ROOT/frontend":/app \
+            -w /app \
+            node:24-slim \
+            bash -c "npm install --package-lock-only"
+    fi
     echo "✅ Frontend lockfile synchronized."
 fi
 

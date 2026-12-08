@@ -81,7 +81,7 @@ make migrate
 ## Architecture Overview
 
 - **Backend**: FastAPI + SQLAlchemy 2.0 + Pydantic v2 + PostgreSQL
-- **Frontend**: Next.js v12 + React + Chakra UI
+- **Frontend**: SolidJS + Vite + `@solidjs/router` + TypeScript + Modern CSS (Design Tokens)
 - **Infrastructure**: Docker Compose, GitHub Actions, OpenTelemetry
 - **Security / AppSec**: Uirapia (`SAST`, `Secrets`, `Reachable SCA`, `IaC`/`MCP`, `SARIF`, `OpenVEX`, `MCP`, `LSP`)
 - **Observability**: Jaeger, Zipkin, Prometheus via OTLP collector
@@ -91,7 +91,9 @@ make migrate
 - Use `async/await` for database operations
 - Keep business logic in `services/`, not in `routers/`
 - Every Model change needs corresponding Schema + Alembic migration
-- Prioritize Chakra UI components over raw CSS
+- Follow `DESIGN.md`, `PRODUCT.md`, and Modern Web Guidance for frontend UI and CSS tokens
+- Follow idiomatic SolidJS reactivity (never destructure props; use `<Show>`/`<For>` and `createResource`)
+- Verify frontend changes with `./.agents/skills/verify_frontend.sh`
 - Run `make pre-commit` before committing
 - Invoke specialized subagents from `.agents/subagents/` for complex tasks
 - Use skills from `.agents/skills/` for project-specific automation

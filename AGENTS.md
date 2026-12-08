@@ -18,10 +18,12 @@ This file and the `.agents/` directory define the operational framework for AI a
 - **Services**: `backend/app/services/` — Business logic.
 - **Routers**: `backend/app/routers/` — API endpoints.
 
-### Frontend (Next.js/React)
-- **Stack**: React, Next.js (v12), Yarn, Chakra UI, Vanilla CSS.
-- **Key Files**: `frontend/pages/index.js`, `frontend/package.json`.
-- **Linting**: ESLint + Prettier (`frontend/.eslintrc.json`).
+### Frontend (SolidJS/Vite)
+- **Stack**: SolidJS, Vite, `@solidjs/router`, TypeScript, Modern CSS (Design Tokens in `DESIGN.md`).
+- **Key Files**: `frontend/src/App.tsx`, `frontend/src/index.tsx`, `frontend/vite.config.ts`, `frontend/package.json`.
+- **Pages**: `frontend/src/pages/` — Route views (`HomePage.tsx`, `PostPage.tsx`, `LoginPage.tsx`, `ProfilePage.tsx`).
+- **Components**: `frontend/src/components/` — Reusable SolidJS UI components.
+- **Styles**: `frontend/src/styles/` — Design tokens (`tokens.css`), base, components, and editorial prose.
 
 ### Infrastructure & Observability
 - **Containerization**: Docker & Docker Compose (`deployments/`).
@@ -45,6 +47,9 @@ This file and the `.agents/` directory define the operational framework for AI a
 - **`telemetry-tester`** — Verifies OTLP exporter connectivity (`test_telemetry.sh`).
 - **`dependencies-sync`** — Synchronizes Poetry and Yarn lockfiles (`sync_deps.sh`).
 - **`api-tester`** — Validates API endpoint responses (`test_api.sh`).
+- **`solidjs-migration`** — React/Next.js → SolidJS + Vite + TypeScript migration playbook.
+- **`solidjs-ui-craft`** — Editorial UI craft combining `DESIGN.md`, Impeccable, and Modern Web Guidance.
+- **`solidjs-verify`** — Runs TypeScript typecheck, Vite build, and SolidJS/security checks (`verify_frontend.sh`).
 - **`security-scan`** — Runs Uirapia AppSec scan, pre-commit hooks, and tests (`scan_security.sh`).
 - **`uirapia-scan-guard`** — Incremental pre-commit / pre-PR security gate (`uirapia scan --diff`).
 - **`uirapia-smart-triage`** — Risk-based vulnerability triage with AST reachability, EPSS, KEV, and OpenVEX.
@@ -60,7 +65,8 @@ This file and the `.agents/` directory define the operational framework for AI a
 Invoke specialized agents for complex investigations. All subagents have **restricted tool access** (read-only + specific commands):
 
 - **`backend-architect`** — FastAPI architecture, SQLAlchemy models, Alembic migrations.
-- **`frontend-specialist`** — Next.js components, Chakra UI, responsive design.
+- **`frontend-specialist`** — SolidJS components, editorial typography, modern CSS tokens, accessibility.
+- **`solidjs-architect`** — Fine-grained reactivity, `@solidjs/router`, TypeScript contracts, Vite SPA architecture.
 - **`devops-infra`** — Docker, Docker Compose, CI/CD pipelines, Makefile automation.
 - **`observability-expert`** — OpenTelemetry, Jaeger, Zipkin, Prometheus.
 - **`fullstack-integrator`** — Cross-cutting changes spanning backend and frontend.

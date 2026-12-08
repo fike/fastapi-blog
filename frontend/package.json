@@ -1,38 +1,29 @@
 {
-  "name": "fastapi-nextjs-blog-system",
-  "version": "0.1.0",
+  "name": "fastapi-solidjs-blog",
+  "version": "1.0.0",
   "private": true,
+  "type": "module",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start"
+    "dev": "vite --host 0.0.0.0 --port 3000",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 3000",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@chakra-ui/react": "^3.38.0",
-    "@emotion/react": "^11.14.0",
-    "babel-plugin-inline-react-svg": "^2.0.2",
-    "date-fns": "^4.4.0",
-    "gray-matter": "^4.0.3",
-    "isomorphic-fetch": "^3.0.0",
-    "lucide-react": "^1.88.0",
-    "mathjs": "^15.3.0",
-    "next": "16.5.0",
-    "next-google-fonts": "^2.2.0",
-    "next-mdx-remote": "6.0.0",
-    "next-themes": "^0.4.6",
-    "react": "19.3.1",
-    "react-dom": "19.3.1",
-    "react-icons": "^5.7.0",
-    "reading-time": "^1.5.0",
-    "rehype": "^13.0.0",
-    "rehype-autolink-headings": "^7.1.0",
-    "rehype-prism-plus": "^2.0.2",
-    "rehype-slug": "^6.0.0",
-    "remark-capitalize": "^1.1.0",
-    "remark-gfm": "^4.0.1",
-    "ssri": "^14.0.0"
+    "@fontsource-variable/newsreader": "^5.2.5",
+    "@fontsource/ibm-plex-sans": "^5.2.5",
+    "@fontsource/jetbrains-mono": "^5.2.5",
+    "@solidjs/router": "^0.15.3",
+    "dompurify": "^3.2.5",
+    "highlight.js": "^11.11.1",
+    "lucide-solid": "^0.487.0",
+    "marked": "^15.0.7",
+    "solid-js": "^1.9.5"
   },
   "devDependencies": {
-    "@svgr/webpack": "^8.1.0"
+    "@types/dompurify": "^3.2.0",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.4",
+    "vite-plugin-solid": "^2.11.6"
   }
 }

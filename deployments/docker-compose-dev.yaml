@@ -42,10 +42,12 @@ services:
         ENVIRONMENT: development
     volumes:
       - $PWD/frontend:/opt/blog/frontend
+      - /opt/blog/frontend/node_modules
     depends_on:
       - backend
     environment:
       - ENVIRONMENT=development
+      - BACKEND_URI=http://backend:8000
       - OTELE_TRACE=True
     networks:
       - dev

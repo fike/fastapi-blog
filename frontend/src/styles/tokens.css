@@ -1,0 +1,76 @@
+/* Design Tokens — ABlogsys Editorial
+ * Follows Modern Web Guidance color-scheme + light-dark() pattern.
+ */
+
+:root {
+  color-scheme: light dark;
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  /* Surfaces */
+  --bg-canvas: light-dark(#faf8f5, #121315);
+  --bg-surface: light-dark(#f2efe9, #1a1c20);
+  --bg-elevated: light-dark(#ffffff, #22252b);
+  --bg-header: light-dark(rgb(250 248 245 / 86%), rgb(18 19 21 / 86%));
+
+  /* Ink / Text (WCAG AA+ in both schemes) */
+  --text-primary: light-dark(#181715, #eeece8);
+  --text-secondary: light-dark(#534f49, #a6a29a);
+  --text-muted: light-dark(#6b665e, #8d8981);
+
+  /* Borders */
+  --border-subtle: light-dark(#e4dfd6, #2a2d34);
+  --border-strong: light-dark(#c8c0b4, #3d424d);
+
+  /* Editorial Accent (Terracotta-Vermilion) */
+  --accent: light-dark(#b83b1d, #e86a4a);
+  --accent-hover: light-dark(#962d14, #f28568);
+  --accent-ink: light-dark(#ffffff, #121315);
+  --accent-soft: light-dark(#f8e7e2, #321d18);
+
+  /* Semantic Status */
+  --status-error: light-dark(#b42318, #f97066);
+  --status-error-bg: light-dark(#fef3f2, #2c1718);
+  --status-success: light-dark(#166534, #4ade80);
+  --status-success-bg: light-dark(#ecfdf3, #13281d);
+
+  /* Syntax Highlighting Tokens */
+  --code-keyword: light-dark(#9a3412, #f59e7a);
+  --code-string: light-dark(#166534, #86efac);
+  --code-number: light-dark(#1d4ed8, #93c5fd);
+  --code-title: light-dark(#7e22ce, #d8b4fe);
+  --code-comment: light-dark(#6b665e, #848078);
+  --code-attr: light-dark(#0f766e, #5eead4);
+
+  /* Typography */
+  --font-serif: "Newsreader Variable", "Newsreader", Georgia, "Times New Roman", serif;
+  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Measure & Layout */
+  --measure-prose: 70ch;
+  --container-max: 48rem;
+  --header-height: 4rem;
+
+  /* Radii */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+
+  /* Elevation (soft blur + subtle offset) */
+  --shadow-sm: light-dark(
+    0 1px 2px rgb(24 23 21 / 6%),
+    0 1px 3px rgb(0 0 0 / 35%)
+  );
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms;
+  --dur-base: 200ms;
+}

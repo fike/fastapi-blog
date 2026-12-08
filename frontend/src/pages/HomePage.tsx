@@ -35,6 +35,7 @@ export function HomePage() {
   });
 
   const filteredPosts = createMemo(() => {
+    if (postsData.state !== "ready") return [];
     const items = postsData()?.items ?? [];
     const term = query().trim().toLowerCase();
     if (!term) return items;
@@ -46,6 +47,7 @@ export function HomePage() {
   });
 
   const totalPages = createMemo(() => {
+    if (postsData.state !== "ready") return 1;
     const data = postsData();
     if (!data) return 1;
     if (typeof data.pages === "number" && data.pages > 0) return data.pages;
@@ -69,7 +71,10 @@ export function HomePage() {
 
         <div class="page-meta-row">
           <span class="post-count tabular-nums">
-            <Show when={postsData()} fallback="Loading archive...">
+            <Show
+              when={postsData.state === "ready" ? postsData() : undefined}
+              fallback={postsData.error ? "Archive unavailable" : "Loading archive..."}
+            >
               {(data) =>
                 `${data().total} ${data().total === 1 ? "article" : "articles"}`
               }
@@ -133,7 +138,7 @@ export function HomePage() {
         </div>
       </Show>
 
-      <Show when={!postsData.loading && !postsData.error && postsData()}>
+      <Show when={postsData.state === "ready" && postsData()}>
         <Show
           when={filteredPosts().length > 0}
           fallback={

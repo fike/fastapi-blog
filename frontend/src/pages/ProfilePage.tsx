@@ -261,7 +261,7 @@ export function ProfilePage() {
             </div>
           </Show>
 
-          <Show when={!myPosts.loading && !myPosts.error && myPosts()}>
+          <Show when={myPosts.state === "ready" ? myPosts() : undefined}>
             {(data) => (
               <Show
                 when={data().items.length > 0}

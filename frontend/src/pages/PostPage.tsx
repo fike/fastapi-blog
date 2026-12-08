@@ -33,9 +33,8 @@ export function PostPage() {
   const [bundle, { refetch }] = createResource(() => params.slug, fetchPostBundle);
 
   createEffect(() => {
-    const data = bundle();
-    if (data) {
-      document.title = `${data.post.title} — ABlogsys`;
+    if (bundle.state === "ready" && bundle()) {
+      document.title = `${bundle()!.post.title} — ABlogsys`;
     } else {
       document.title = "Article — ABlogsys";
     }
@@ -91,7 +90,7 @@ export function PostPage() {
         </div>
       </Show>
 
-      <Show when={!bundle.loading && !bundle.error && bundle()}>
+      <Show when={bundle.state === "ready" ? bundle() : undefined}>
         {(data) => (
           <article>
             <header class="article-header">

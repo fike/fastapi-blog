@@ -144,6 +144,7 @@ export function LoginPage() {
             class="field-input"
             required
             minLength={mode() === "register" ? 5 : 1}
+            pattern={mode() === "register" ? ".{5,}" : undefined}
             autocomplete="username"
             aria-describedby="auth-username-hint"
             data-error="auth-username-error"
@@ -227,6 +228,7 @@ export function LoginPage() {
             class="field-input"
             required
             minLength={mode() === "register" ? 8 : 1}
+            pattern={mode() === "register" ? ".{8,}" : undefined}
             autocomplete={mode() === "register" ? "new-password" : "current-password"}
             aria-describedby="auth-password-hint"
             data-error="auth-password-error"
